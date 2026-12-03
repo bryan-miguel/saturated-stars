@@ -1,6 +1,5 @@
 # Diffraction-Pattern-Based Machine Learning Classification of Saturated Stars in Telescope Images
 
-Semester project, Master Europhotonics.
 
 ## Files
 - `psf_sim.ipynb`: step-by-step explanation of the simulation (pupil, PSF, star, camera)
