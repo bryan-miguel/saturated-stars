@@ -1,0 +1,8 @@
+# generated data: too big for GitHub, remade by make_dataset.py
+*.npz
+# Python, Jupyter and Mac clutter
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.venv/
+*.gz
