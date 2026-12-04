@@ -3,6 +3,7 @@
 
 ## Files
 - `psf_sim.ipynb`: step-by-step explanation of the simulation (pupil, PSF, star, camera)
+- `psf_sim_stpsf.ipynb`: simulation of JWST images with stpsf package
 - `simulate.py`: the simulation functions, for HST (ACS/WFC, F606W) or JWST (NIRCam, F200W)
 - `make_dataset.py`: generates saturated star images with random temperature, brightness and sub-pixel position
 - `preview.py`: displays images from a generated dataset

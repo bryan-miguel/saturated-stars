@@ -2,8 +2,13 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # ======================= settings =======================
-# telescope = "HST"                       # "HST" or "JWST"
-telescope = "JWST"                       # "HST" or "JWST"
+# telescope  = "HST"                       # "HST" or "JWST"
+telescope  = "JWST"                      # "HST" or "JWST"
+psf_source = "own"                     # "own" or "stpsf" (stpsf: JWST only)
+psf_source = "stpsf"                     # "own" or "stpsf" (stpsf: JWST only)
+
+if psf_source == "stpsf" and telescope != "JWST":
+    raise ValueError("stpsf only models JWST")
 
 # ACS/WFC filters: (centre, width) in nm, from the ACS Instrument Handbook
 FILTERS = {
@@ -99,7 +104,20 @@ def make_psf(lam):
     c = N_tot // 2
     return psf[c - n_keep//2 : c + n_keep//2, c - n_keep//2 : c + n_keep//2]
 
-stack = np.array([make_psf(lam) for lam in lams])
+# Stack
+if psf_source == "stpsf":
+    import os
+    os.environ["STPSF_PATH"] = os.path.expanduser("~/data/stpsf-data")
+    import stpsf
+    nrc = stpsf.NIRCam()
+    nrc.filter = "F200W"
+    stack = []
+    for lam in lams:
+        psf = nrc.calc_psf(monochromatic=lam, fov_pixels=n_keep // 4, oversample=4)
+        stack.append(psf["OVERDIST"].data)
+    stack = np.array(stack)
+else:
+    stack = np.array([make_psf(lam) for lam in lams])
 
 
 # ======================= step 4: the star =======================

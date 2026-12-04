@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from simulate import star, bin_pixels, observe, telescope, pixel, logN_min, logN_max
+from simulate import star, bin_pixels, observe, telescope, pixel, logN_min, logN_max, psf_source
 
 rng = np.random.default_rng(1)
 n_stars = 2000                                  # how many images to make
@@ -39,10 +39,10 @@ logNs  = np.array(logNs)
 shifts = np.array(shifts)
 
 # ---- save everything in one file ----
-np.savez_compressed(f"dataset_{telescope}.npz",
+np.savez_compressed(f"dataset_{telescope}_{psf_source}.npz",
                     images=images, masks=masks,
                     logT=logTs, logN=logNs, shift=shifts)
-print("saved", images.shape, "to", f"dataset_{telescope}.npz")
+print("saved", images.shape, "to", f"dataset_{telescope}_{psf_source}.npz")
 
 
 # ---- check: look at 8 of them ----
